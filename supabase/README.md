@@ -18,7 +18,8 @@ Région : `eu-west-1`
 
 - RLS activé sur toutes les tables.
 - Les visiteurs anonymes ne peuvent lire que les contenus publiés avec la visibilité `public`.
-- Les contenus `restricted` et `confidential` ne sont pas accessibles au rôle anonyme.
+- Les contenus `restricted` sont réservés au Staff habilité.
+- Les contenus `confidential` sont réservés aux administrateurs ; un éditeur ne peut ni les lire ni les modifier.
 - Les comptes authentifiés ne sont pas automatiquement membres du Staff.
 - Les habilitations sont stockées dans `staff_members`, pas dans les métadonnées modifiables du profil.
 - La clé `service_role` / secret key ne doit jamais être placée dans le dépôt ou le navigateur.
