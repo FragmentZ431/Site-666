@@ -69,6 +69,29 @@ function fieldNode(name) {
   input.name=name;
   if (name==="is_published") input.checked=false;
   label.append(input);
+  if (name==="content") {
+    const suggestions=document.createElement("div");
+    suggestions.className="report-suggestions";
+    const snippets=[
+      ["Contexte","Contexte de l'opération :\n"],
+      ["Déroulement","Déroulement des événements :\n"],
+      ["Bilan","Bilan de la mission :\n"],
+      ["Éléments notables","Éléments notables :\n"],
+      ["Conclusion","Conclusion :\n"]
+    ];
+    for (const [labelText,snippet] of snippets) {
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="button secondary";
+      button.textContent=labelText;
+      button.addEventListener("click",()=>{
+        input.setRangeText(snippet,input.selectionStart,input.selectionEnd,"end");
+        input.focus();
+      });
+      suggestions.append(button);
+    }
+    label.append(suggestions);
+  }
   return label;
 }
 
