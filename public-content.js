@@ -212,7 +212,5 @@ async function loadSitePage() {
 document.addEventListener("DOMContentLoaded", () => {
   loadDossiers();
   loadMissions();
-  loadDivisions();
-  loadDivisionDetail();
   loadSitePage();
 });
