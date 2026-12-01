@@ -1,1 +1,42 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071522"><title>Espace Staff — Administration — CMO</title><link rel="stylesheet" href="style.css"></head><body><div class="topline"></div><header><div class="wrap nav"><a class="brand" href="index.html"><span class="seal">CMO</span><span><strong>COALITION MONDIALE OCCULTE</strong><small>Réseau institutionnel · Portail public</small></span></a><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="organisation.html">Organisation</a><a href="divisions.html">Divisions</a><a href="dossiers.html">Dossiers</a><a href="operations.html">Opérations</a><a href="archives.html">Archives</a></nav><a class="nav-cta" href="staff.html">Espace Staff ↗</a></div></header><div class="hero"><div class="wrap"><div class="eyebrow">06 / ACCÈS ADMINISTRATIF</div><h1>Espace Staff<br><span>Administration</span></h1><p class="lead">Espace réservé à la gestion du portail institutionnel.</p></div></div><div class="status"><div class="wrap">Canal institutionnel <b>● En ligne</b>　/　Diffusion publique · Documents déclassifiés uniquement</div></div><main><section><div class="wrap"><div class="panel"><div class="kicker">Administration du portail</div><h3>Espace Staff en préparation</h3><p>Cette interface sera le seul endroit autorisé pour modifier le contenu du site : pages, divisions, dossiers, missions, rapports, archives et niveaux de diffusion.</p><p style="margin-top:12px">Aucun formulaire public ne permettra de modifier le portail. L'accès administratif sera protégé par authentification et vérification des permissions côté serveur.</p><span class="tag" style="margin-top:18px">Module non encore opérationnel</span></div></div></section></main><footer class="foot"><div class="wrap"><strong>COALITION MONDIALE OCCULTE</strong><br>Portail communautaire de jeu de rôle · Univers SCP · Site non officiel</div></footer></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071522">
+<title>Espace Staff — Administration — CMO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="wrap nav">
+<a class="brand" href="index.html"><span class="seal">CMO</span><span><strong>COALITION MONDIALE OCCULTE</strong><small>Réseau institutionnel · Portail public</small></span></a>
+<nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="organisation.html">Organisation</a><a href="divisions.html">Divisions</a><a href="dossiers.html">Dossiers</a><a href="operations.html">Opérations</a><a href="archives.html">Archives</a></nav>
+<a class="nav-cta" href="staff.html">Espace Staff ↗</a>
+</div></header>
+<div class="hero"><div class="wrap"><div class="eyebrow">06 / ACCÈS ADMINISTRATIF</div><h1>Espace Staff<br><span>Administration</span></h1><p class="lead">Console de gestion du portail institutionnel. Accès réservé aux comptes expressément habilités.</p></div></div>
+<div class="status"><div class="wrap">Canal administratif <b>● Authentification requise</b>　/　Les droits sont vérifiés par la base de données</div></div>
+<main><section><div class="wrap admin-wrap">
+<div class="panel admin-login" id="staff-login-panel">
+<div class="kicker">Identification du personnel</div><h3>Connexion sécurisée</h3>
+<form id="staff-login">
+<label class="admin-field"><span>Adresse e-mail</span><input name="email" type="email" autocomplete="username" required></label>
+<label class="admin-field"><span>Mot de passe</span><input name="password" type="password" autocomplete="current-password" required></label>
+<button class="button" type="submit">Ouvrir une session</button>
+</form>
+<p id="staff-message" role="status">Les inscriptions publiques sont désactivées. Un administrateur doit créer les comptes et attribuer les habilitations.</p>
+</div>
+<div id="staff-session" hidden>
+<div class="panel"><div class="kicker">Session authentifiée</div><h3>Bienvenue, <span data-staff-identity></span></h3><p>Habilitation : <span data-staff-role></span></p><button id="staff-logout" class="button secondary" type="button">Fermer la session</button></div>
+<section class="panel" style="margin-top:24px">
+<div class="kicker">Gestion du contenu</div><h3>Créer une entrée</h3>
+<p>Les contenus publics doivent être explicitement publiés avec le niveau « Public ». Les contenus restreints ou confidentiels ne sont pas accessibles au public.</p>
+<label class="admin-field"><span>Type de contenu</span><select id="content-type" class="admin-select"><option value="site_pages">Pages</option><option value="divisions">Divisions</option><option value="dossiers">Dossiers</option><option value="missions">Missions</option><option value="mission_reports">Rapports</option></select></label>
+<form id="content-form"></form><p id="admin-message" role="status"></p>
+</section>
+<section class="panel" style="margin-top:24px"><div class="kicker">Registre de gestion</div><h3>Contenus existants</h3><div id="content-list"></div></section>
+</section>
+</div>
+</div></section></main>
+<footer class="foot"><div class="wrap"><strong>COALITION MONDIALE OCCULTE</strong><br>Portail communautaire de jeu de rôle · Univers SCP · Site non officiel</div></footer>
+<script type="module" src="staff-auth.js"></script><script type="module" src="staff-admin.js"></script>
+</body></html>
