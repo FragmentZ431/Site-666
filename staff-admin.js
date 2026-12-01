@@ -5,6 +5,7 @@ const form = document.querySelector("#content-form");
 const list = document.querySelector("#content-list");
 const message = document.querySelector("#admin-message");
 const missionSelect = document.querySelector('[name="mission_id"]');
+let editingId = null;
 
 const configs = {
   site_pages: { label:"Page", fields:["slug","title","eyebrow","lead","body","is_published","visibility"] },
@@ -113,15 +114,37 @@ async function refreshList() {
     title.textContent=item.title||item.reference||item.slug||item.id;
     const meta=document.createElement("small");
     meta.textContent=(item.visibility||"")+(item.is_published?" · Publié":" · Brouillon");
+    const edit=document.createElement("button");
+    edit.type="button"; edit.className="button secondary"; edit.textContent="Modifier";
+    edit.addEventListener("click",async()=>{
+      const {data:record,error:readError}=await supabase.from(type).select("*").eq("id",item.id).single();
+      if (readError) { show("Impossible de charger cet élément : "+readError.message,true); return; }
+      editingId=item.id;
+      for (const [key,value] of Object.entries(record)) {
+        const input=form.elements.namedItem(key);
+        if (!input) continue;
+        if (input.type==="checkbox") input.checked=Boolean(value);
+        else if (input.type==="datetime-local") input.value=value?new Date(value).toISOString().slice(0,16):"";
+        else input.value=value??"";
+      }
+      const submit=form.querySelector("button[type=submit]");
+      if (submit) submit.textContent="Enregistrer les modifications";
+      form.scrollIntoView({behavior:"smooth",block:"center"});
+      show("Modification de : "+(record.title||record.reference||record.slug||"cet élément"));
+    });
     const remove=document.createElement("button");
     remove.type="button"; remove.className="button secondary"; remove.textContent="Supprimer";
     remove.addEventListener("click",async()=>{
       if (!window.confirm("Supprimer définitivement cet élément ?")) return;
       const {error:deleteError}=await supabase.from(type).delete().eq("id",item.id);
       if (deleteError) show("Suppression refusée : "+deleteError.message,true);
-      else { show("Élément supprimé."); refreshList(); }
+      else {
+        const {data:userData}=await supabase.auth.getUser();
+        await supabase.from("audit_logs").insert({actor_id:userData.user?.id,action:"delete",entity_type:type,entity_id:item.id});
+        show("Élément supprimé."); refreshList();
+      }
     });
-    row.append(title,meta,remove); list.append(row);
+    row.append(title,meta,edit,remove); list.append(row);
   }
 }
 
@@ -143,15 +166,26 @@ form?.addEventListener("submit",async(event)=>{
   }
   const {data:userData}=await supabase.auth.getUser();
   const userId=userData.user?.id;
-  if (["site_pages","divisions"].includes(type)) payload.updated_by=userId;
-  if (["dossiers","missions","mission_reports"].includes(type)) {
-    payload.updated_by=userId;
-    payload.created_by=userId;
+  payload.updated_by=userId;
+  let result;
+  if (editingId) {
+    result=await supabase.from(type).update(payload).eq("id",editingId);
+  } else {
+    if (["dossiers","missions","mission_reports"].includes(type)) payload.created_by=userId;
+    result=await supabase.from(type).insert(payload);
   }
-  const {error}=await supabase.from(type).insert(payload);
-  if (error) { show("Enregistrement refusé : "+error.message,true); return; }
-  show("Contenu enregistré.");
+  if (result.error) { show("Enregistrement refusé : "+result.error.message,true); return; }
+  await supabase.from("audit_logs").insert({
+    actor_id:userId,
+    action:editingId?"update":"create",
+    entity_type:type,
+    entity_id:editingId||null
+  });
+  show(editingId?"Modifications enregistrées.":"Contenu enregistré.");
+  editingId=null;
   form.reset();
+  const submit=form.querySelector("button[type=submit]");
+  if (submit) submit.textContent="Enregistrer le contenu";
   refreshList();
 });
 
