@@ -155,8 +155,12 @@ form?.addEventListener("submit",async(event)=>{
   refreshList();
 });
 
+window.addEventListener("staff-authorized", () => refreshList());
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session?.user) refreshList();
+});
+
 if (entitySelect) {
   entitySelect.value="site_pages";
   renderFields();
-  refreshList();
 }
