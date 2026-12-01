@@ -173,9 +173,46 @@ async function loadDivisionDetail() {
   if (panelText) panelText.textContent = data.body || data.summary || "";
 }
 
+
+async function loadSitePage() {
+  const slug = document.body.dataset.pageSlug;
+  if (!slug) return;
+
+  const { data, error } = await supabase
+    .from("site_pages")
+    .select("title, eyebrow, lead, body")
+    .eq("slug", slug)
+    .eq("is_published", true)
+    .eq("visibility", "public")
+    .maybeSingle();
+
+  if (error || !data) return;
+
+  const eyebrow = document.querySelector(".hero .eyebrow");
+  const title = document.querySelector(".hero h1");
+  const lead = document.querySelector(".hero .lead");
+
+  if (eyebrow && data.eyebrow) eyebrow.textContent = data.eyebrow;
+  if (title && data.title) title.textContent = data.title;
+  if (lead && data.lead) lead.textContent = data.lead;
+
+  if (data.body) {
+    const section = make("section", "cms-page-content");
+    const wrap = make("div", "wrap");
+    const panel = make("article", "panel");
+    const paragraph = make("p", "", data.body);
+    panel.append(paragraph);
+    wrap.append(panel);
+    section.append(wrap);
+    const main = document.querySelector("main");
+    if (main) main.append(section);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   loadDossiers();
   loadMissions();
   loadDivisions();
   loadDivisionDetail();
+  loadSitePage();
 });
