@@ -30,6 +30,9 @@ async function verifyStaff(user) {
   }
 
   if (form) form.hidden = true;
+  const loginPanel = document.querySelector("#staff-login-panel");
+  if (loginPanel) loginPanel.hidden = true;
+  window.dispatchEvent(new CustomEvent("staff-authorized", { detail: { role: member.role } }));
   if (dashboard) dashboard.hidden = false;
   const name = member.display_name || user.email || "Personnel habilité";
   const identity = dashboard?.querySelector("[data-staff-identity]");
